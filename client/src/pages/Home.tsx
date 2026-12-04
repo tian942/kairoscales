@@ -261,6 +261,7 @@ const CLIP_VIDEOS = [
 const BREAKDOWN_VIDEOS = [
   { title: "Business breakdown #1", id: "wWekXOWO8sg" },
   { title: "Business breakdown #2", id: "PvMfYi4Is6E" },
+  { title: "Business breakdown #3", id: "x2WlUHim4wY" },
 ];
 
 const OPEN_ROLES = [
