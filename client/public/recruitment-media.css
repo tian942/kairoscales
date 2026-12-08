@@ -11,3 +11,7 @@
 .sc-payment-card figcaption {color:var(--muted);font-size:.85rem;}
 @media(max-width:760px){.sc-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
 @media(max-width:480px){.sc-payment-grid{grid-template-columns:1fr;}.sc-media-card{padding:6px;}}
+
+#life-at-kairo {width:100%;text-align:left;padding-block:40px;}
+.sc-media-card video {display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border-radius:14px;}
+.sc-video-grid {margin-bottom:18px;}
