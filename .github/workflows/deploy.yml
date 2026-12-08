@@ -38,6 +38,9 @@ jobs:
         with:
           path: './dist/public'
 
+      - name: Allow Pages artifact metadata to become available
+        run: sleep 20
+
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
