@@ -26,11 +26,12 @@ jobs:
         with:
           node-version: 22
 
+      - uses: pnpm/action-setup@v4
+
       - name: Install & Build
-        working-directory: client
         run: |
-          npm install --legacy-peer-deps
-          npm run build
+          pnpm install --frozen-lockfile
+          pnpm run build
 
       - uses: actions/configure-pages@v4
 
