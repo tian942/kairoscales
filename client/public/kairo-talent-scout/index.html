@@ -73,6 +73,9 @@ button:disabled{opacity:.65;cursor:wait}
 .steps ul{padding-left:20px;margin:8px 0}
 .steps li+li{margin-top:7px}
 .steps a{color:#42571e;font-weight:600;text-underline-offset:3px}
+.steps a.starter-kit{display:block;margin:12px 0 4px;padding:14px 16px;border:2px solid #d72626;border-radius:14px;background:#fff6f6;color:#9b1c1c;font-size:14px;font-weight:700;line-height:1.5;text-align:center;text-decoration:none;box-shadow:0 0 16px 1px rgba(215,38,38,.35);animation:starter-glow 2.6s ease-in-out infinite}
+.steps a.starter-kit:hover{background:#ffecec;box-shadow:0 0 24px 3px rgba(215,38,38,.5)}
+@keyframes starter-glow{0%,100%{box-shadow:0 0 12px 1px rgba(215,38,38,.28)}50%{box-shadow:0 0 22px 4px rgba(215,38,38,.55)}}
 .rewards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;margin-top:8px}
 .rewards div{border:1px solid #dfe6d6;border-radius:12px;padding:12px 2px;background:#fff}
 .rewards strong{display:block;font-size:clamp(12px,3vw,19px);letter-spacing:-.7px}
@@ -92,7 +95,7 @@ header{margin-bottom:26px}
 .earn-line strong{font-size:16px}
 .marker-labels span{font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){#progress-fill{transition:none}}
+@media(prefers-reduced-motion:reduce){#progress-fill{transition:none}.steps a.starter-kit{animation:none}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/m9dqj5iegr.js" async type="module"></script>
@@ -149,7 +152,7 @@ header{margin-bottom:26px}
 </article>
 <article>
 <h2><span>STEP 2</span> - Access your Affiliate Starter Kit</h2>
-<p><a href="https://drive.google.com/drive/folders/135wh2OnzlV31GcSFnoTgmLI3TT1RpswW" target="_blank" rel="noopener noreferrer">Access all recruitment materials here</a>.</p>
+<a class="starter-kit" href="https://drive.google.com/drive/folders/135wh2OnzlV31GcSFnoTgmLI3TT1RpswW" target="_blank" rel="noopener noreferrer">Access all recruitment materials here.</a>
 <p>Everything you need is already made for you.</p>
 </article>
 <article>
