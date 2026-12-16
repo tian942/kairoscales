@@ -6,6 +6,7 @@
 
 import { Arrow, Eyebrow } from "@/components/kg";
 import { Link } from "wouter";
+import { HeroLead } from "@/motion/HeroLead";
 import {
   BookCalls,
   ChannelDiagram,
@@ -41,16 +42,7 @@ function HomePage() {
           <div className="km-hero-grid">
             <div className="km-hero-copy">
               <Eyebrow>For established businesses that want more customers</Eyebrow>
-              <h1 id="hero-title" className="kg-display km-h1">
-                We find your ideal prospects, call them for you, and guarantee consistent set appointments
-              </h1>
-              <p className="kg-lede">
-                We build targeted lists of your ideal customers, deploy trained callers to contact them every day, and book qualified sales calls directly into your calendar.
-              </p>
-              <ul className="km-stats">
-                <li>Up to 10,000 dials per day.</li>
-                <li>Target: Avg 1 qualified booked call per 78 dials.</li>
-              </ul>
+              <HeroLead />
               <div className="kg-btn-row">
                 <BookButton size="kg-btn-lg">Book a Call</BookButton>
                 <Link href="/how-it-works/" className="kg-btn kg-btn-lg kg-btn-quiet">

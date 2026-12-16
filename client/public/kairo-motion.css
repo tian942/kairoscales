@@ -1017,3 +1017,88 @@
 .km-gap .km-cal-week { display: none; }
 .km-gap .km-cal-day { display: block; width: min(100%, 280px); }
 .km-video { width: min(1180px, 100%); margin: 8px auto 0; }
+
+/* Rolling dial count. Same step size and ease as the talent scout payout roll. */
+.km-roll {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: baseline;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+.km-roll-slot {
+  display: inline-block;
+  position: relative;
+  vertical-align: bottom;
+  line-height: 1.13;
+  text-align: center;
+}
+.km-roll-sizer { visibility: hidden; }
+.km-roll-stroke {
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  top: 30%;
+  height: 58%;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-1.4deg);
+  transform-origin: center;
+}
+.km-roll-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+.km-roll-track { display: block; animation: km-roll 10s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
+.km-roll-track span {
+  display: block;
+  height: 1.13em;
+  line-height: 1.13;
+  text-align: center;
+}
+@keyframes km-roll {
+  0%, 16% { transform: translateY(0); }
+  20%, 36% { transform: translateY(-1.13em); }
+  40%, 56% { transform: translateY(-2.26em); }
+  60%, 76% { transform: translateY(-3.39em); }
+  80%, 96% { transform: translateY(-4.52em); }
+  100% { transform: translateY(-5.65em); }
+}
+
+/* Typewriter. Full copy stays in the sizer so the height is reserved. */
+.km-type-block { position: relative; display: block; }
+.km-type-stat { display: inline-block; }
+.km-type-sizer { color: transparent; }
+.km-type-live { position: absolute; inset: 0; }
+.km-type-caret {
+  display: inline-block;
+  width: 1px;
+  height: 0.85em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: -0.08em;
+  opacity: 0;
+}
+.km-type-block.is-typing .km-type-caret {
+  opacity: 1;
+  animation: km-caret 0.9s steps(1) infinite;
+}
+.km-type-block.is-done .km-type-caret {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes km-caret { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .kg .km-roll-track {
+    animation: none !important;
+    transform: translateY(-4.52em);
+  }
+  .km-type-sizer { color: inherit; }
+  .km-type-live { display: none; }
+}
