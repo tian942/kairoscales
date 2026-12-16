@@ -87,9 +87,9 @@ export function GlassNav({
             </summary>
             <div className="kg-menu-panel">
               {links.map((l) => (
-                <a key={l.href} href={l.href} className={l.href === "/coldsaleskit/" ? "kg-menu-link kg-menu-free" : "kg-menu-link"}
+                <a key={l.href} href={l.href} className={l.href === "/coldsaleskit/" || l.href === "/free-kit/" ? "kg-menu-link kg-menu-free" : "kg-menu-link"}
                   onClick={() => { if (menuRef.current) menuRef.current.open = false; }}>
-                  {l.label}<span aria-hidden="true">{l.href.startsWith("#") ? "↓" : "↗"}</span>
+                  {l.label}<span aria-hidden="true">{l.href.startsWith("#") ? "↓" : l.href.startsWith("http") ? "↗" : "→"}</span>
                 </a>
               ))}
             </div>
@@ -154,48 +154,30 @@ export function WistiaPlayer({ mediaId, aspect = 16 / 9, title, bleed = false }:
   );
 }
 
-export function Footer({ onBook, sameSite = true }: { onBook: () => void; sameSite?: boolean }) {
-  const base = sameSite ? "" : "/";
-  const nav = [
-    { label: "How It Works", href: `${base}#how-it-works` },
-    { label: "Services", href: `${base}#services` },
-    { label: "Why Kairo", href: `${base}#why-kairo` },
-    { label: "Results", href: `${base}#case-studies` },
-    { label: "FREE COLD SALES KIT", href: "/coldsaleskit/" },
-  ];
+export function Footer({ onBook }: { onBook: () => void; sameSite?: boolean }) {
   return (
     <footer className="kg-footer">
       <div className="kg-container">
         <div className="kg-panel kg-panel-pad">
-          <div className="kg-footer-grid">
-            <div style={{ display: "grid", gap: 16, alignContent: "start" }}>
-              <Brand />
-              <p style={{ fontWeight: 600 }}>Client acquisition systems for businesses doing $100K–$300K/month.</p>
-              <p style={{ color: "var(--muted)", fontSize: "0.97rem", maxWidth: 440 }}>
-                We install and operate trained outbound teams that turn completely cold prospects into qualified sales
-                opportunities, without disrupting what's already working in your business.
-              </p>
+          <div style={{ display: "grid", gap: 16, justifyItems: "start" }}>
+            <Brand />
+            <p style={{ fontWeight: 600, maxWidth: 560 }}>
+              We build targeted prospect lists, run outbound calling campaigns and book qualified sales calls for established businesses.
+            </p>
+            <nav className="km-footer-links" aria-label="Footer">
+              <a href="/how-it-works/">How It Works</a>
+              <a href="/results/">Results</a>
+              <button type="button" onClick={onBook}>Book a Call</button>
+              <a href="mailto:tian@kairoscales.com">Contact</a>
+            </nav>
+            <div className="kg-footer-links">
+              <a href="mailto:tian@kairoscales.com">tian@kairoscales.com</a>
+              <a href="https://kairoscales.com">kairoscales.com</a>
             </div>
-            <div>
-              <h4>Navigation</h4>
-              <div className="kg-footer-links">
-                {nav.map((l) => (
-                  <a key={l.label} href={l.href}>{l.label}</a>
-                ))}
-                <button type="button" onClick={onBook}>Book a Call</button>
-              </div>
-            </div>
-            <div>
-              <h4>Contact</h4>
-              <div className="kg-footer-links">
-                <a href="mailto:tian@kairoscales.com">tian@kairoscales.com</a>
-                <a href="https://kairoscales.com">kairoscales.com</a>
-              </div>
-              <div className="kg-socials">
-                <a href="https://www.linkedin.com/in/tian-marsel-219908385/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
-                <a href="https://www.instagram.com/tian.marsel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-                <a href="https://x.com/tianmarsi" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
-              </div>
+            <div className="kg-socials">
+              <a href="https://www.linkedin.com/in/tian-marsel-219908385/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+              <a href="https://www.instagram.com/tian.marsel/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+              <a href="https://x.com/tianmarsi" target="_blank" rel="noopener noreferrer" aria-label="X">X</a>
             </div>
           </div>
           <div className="kg-legal">

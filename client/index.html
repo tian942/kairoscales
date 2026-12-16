@@ -6,20 +6,20 @@
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0" />
-    <title>Kairo Marketing — Install Your Client Acquisition System</title>
-    <meta name="description" content="We put trained outbound agents to work finding and starting conversations with your ideal clients, so your sales team can focus on closing them. Land your first new client in 14 days or we work for free until you do." />
+    <title>Kairo Marketing: We Find Your Ideal Prospects and Book Sales Calls</title>
+    <meta name="description" content="We build targeted lists of your ideal customers, deploy trained callers to contact them every day, and book qualified sales calls directly into your calendar." />
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Open Graph (Google / social previews) -->
-    <meta property="og:title" content="Kairo Marketing — Install Your Client Acquisition System" />
-    <meta property="og:description" content="Client acquisition systems for businesses doing $100K–$300K/month. First new client in 14 days or we work for free until you do." />
+    <meta property="og:title" content="Kairo Marketing: We Find Your Ideal Prospects and Book Sales Calls" />
+    <meta property="og:description" content="We build targeted lists of your ideal customers, deploy trained callers to contact them every day, and book qualified sales calls directly into your calendar." />
     <meta property="og:image" content="https://kairoscales.com/images/og-kairo.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kairo Marketing — Install your client acquisition system. First new client in 14 days or we work for free until you do." />
+    <meta property="og:image:alt" content="Kairo Marketing. We find your ideal prospects, call them for you, and book qualified sales calls." />
     <meta property="og:url" content="https://kairoscales.com/" />
     <meta property="og:site_name" content="Kairo Marketing" />
     <meta property="og:type" content="website" />
@@ -40,6 +40,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/kairo-glass.css" />
     <link rel="stylesheet" href="/kairo-navigation.css?v=coldkit-1" />
+    <link rel="stylesheet" href="/kairo-motion.css" />
     <meta name="theme-color" content="#FFFFFF" />
   </head>
 
@@ -67,6 +68,34 @@
             );
           }
         }
+      })();
+    </script>
+    <!-- Old homepage anchors now live on their own pages. Keep in sync with HOME_HASH_REDIRECTS. -->
+    <script>
+      (function () {
+        var pages = {
+          "how-it-works": "/how-it-works/",
+          "services": "/services/",
+          "why-kairo": "/why-kairo/",
+          "case-studies": "/results/",
+          "results": "/results/",
+          "breakdowns": "/business-breakdowns/",
+          "business-breakdowns": "/business-breakdowns/",
+          "careers": "/careers/",
+          "stuck": "/why-kairo/#stuck",
+          "ideal-client": "/why-kairo/#ideal-client",
+          "mission": "/how-it-works/#mission",
+          "free-cold-sales-kit": "/free-kit/",
+          "free-kit": "/free-kit/"
+        };
+        function redirectHash() {
+          var path = (location.pathname || "/").replace(/\/+$/, "") || "/";
+          if (path !== "/") return;
+          var id = (location.hash || "").replace(/^#/, "");
+          if (pages[id]) location.replace(pages[id]);
+        }
+        redirectHash();
+        window.addEventListener("hashchange", redirectHash);
       })();
     </script>
     <div class="kg-ambient" aria-hidden="true"></div>
