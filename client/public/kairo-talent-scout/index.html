@@ -44,6 +44,7 @@ h1 em{font-style:normal;background:#e0fb87;padding:0 6px;border-radius:6px;box-s
 .vsl{width:100%;max-width:800px;margin:24px auto 0;border-radius:16px;overflow:hidden;background:#17211b;box-shadow:0 12px 40px #26391b25,0 0 35px #ccf64d40}
 .vsl wistia-player{display:block;width:100%}
 wistia-player[media-id='m9dqj5iegr']:not(:defined){background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/m9dqj5iegr/swatch');display:block;filter:blur(5px);padding-top:56.25%}
+wistia-player[media-id='v87kqo94s8']:not(:defined){background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/v87kqo94s8/swatch');display:block;filter:blur(5px);padding-top:56.25%}
 .sub{text-align:center;font-size:14px;color:#59665d;line-height:1.7;margin:18px 0 28px}
 .panel,.steps,.rewards,.note{max-width:530px;margin-left:auto;margin-right:auto}
 .panel{padding:26px;border:1px solid #dfe6d6;border-radius:24px;background:#fff;box-shadow:0 20px 65px #26391b14,0 0 45px #ccf64d20}
@@ -88,7 +89,7 @@ button:disabled{opacity:.65;cursor:wait}
 .steps h2{font-size:16px;line-height:1.5;margin:0 0 12px}
 .steps h2.explainer-title{font-size:clamp(22px,5vw,28px);font-weight:800;line-height:1.2;letter-spacing:-.4px;text-wrap:balance}
 .loom{position:relative;width:100%;margin-top:4px;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#17211b}
-.loom iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.loom iframe,.loom wistia-player{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .steps h2 span{color:#50632a;letter-spacing:.04em}
 .steps p,.steps li{font-size:13px;line-height:1.8;color:#59665d}
 .steps p{margin:8px 0}
@@ -123,6 +124,7 @@ header{margin-bottom:26px}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/m9dqj5iegr.js" async type="module"></script>
+<script src="https://fast.wistia.com/embed/v87kqo94s8.js" async type="module"></script>
 </head>
 <body>
 <main>
@@ -175,7 +177,7 @@ header{margin-bottom:26px}
 <article>
 <h2 class="explainer-title">How the affiliate system works</h2>
 <p>Watch this quick video first, then follow the 5 steps below.</p>
-<div class="loom"><iframe src="https://www.loom.com/embed/9fea2e8adc11482bacdab9f24b5514af" title="How the affiliate system works" allowfullscreen></iframe></div>
+<div class="loom"><wistia-player media-id="v87kqo94s8" aspect="1.7777777777777777"></wistia-player></div>
 </article>
 <article>
 <h2><span>STEP 1</span> - Create your referral link</h2>
