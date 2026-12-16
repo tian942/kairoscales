@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:#17211b;font-family:Poppins,Arial,sans-serif;min-height:100vh}
 body:before{content:"";position:fixed;top:-180px;left:50%;transform:translateX(-50%);width:min(700px,100%);height:400px;background:#e0fb87;filter:blur(110px);opacity:.55;pointer-events:none}
-main{position:relative;max-width:840px;margin:auto;padding:35px 20px 30px}
+main{position:relative;max-width:1280px;margin:auto;padding:35px 20px 30px}
 header{text-align:center;margin-bottom:36px}
 header img{width:125px;max-height:48px;object-fit:contain;mix-blend-mode:multiply}
 header span{font-size:30px;font-weight:800;letter-spacing:-2px}
@@ -21,7 +21,14 @@ header span{font-size:30px;font-weight:800;letter-spacing:-2px}
 .brand-glass img{display:block;mix-blend-mode:normal;background:#fff;border-radius:999px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-align:center;color:#50632a}
 h1{text-align:center;font-size:clamp(35px,8vw,54px);line-height:1.13;letter-spacing:-2px;margin:12px 0}
-.hero-follow{text-align:center;font-weight:800;font-size:clamp(19px,4.5vw,32px);line-height:1.25;letter-spacing:-.5px;margin:12px auto 0;max-width:18em;text-wrap:balance}
+.hero-follow{position:relative;text-align:center;font-weight:500;color:#3e4a40;font-size:clamp(19px,4.5vw,32px);line-height:1.25;letter-spacing:-.4px;margin:12px auto 0;max-width:none}
+.hero-follow-sizer{visibility:hidden}
+.hero-follow-live{position:absolute;inset:0}
+.hero-caret{display:inline-block;width:1px;height:.85em;margin-left:2px;background:currentColor;vertical-align:-.08em;animation:hero-caret .9s steps(1) infinite}
+.hero-follow.is-done .hero-caret{animation:none;opacity:0}
+@keyframes hero-caret{50%{opacity:0}}
+.hero-split{display:none}
+@media(min-width:641px){.hero-split{display:inline}}
 .hero-lead{text-align:center;font-size:15px;font-weight:400;color:#59665d;line-height:1.7;margin:14px auto 0;max-width:40em;text-wrap:balance}
 h1 em{font-style:normal;background:#e0fb87;padding:0 6px;border-radius:6px;box-shadow:0 0 30px #ccf64d55}
 .pay-amount{display:inline-block;white-space:nowrap;vertical-align:baseline;background:none;box-shadow:none;border-radius:0;padding:0}
@@ -112,7 +119,7 @@ header{margin-bottom:26px}
 .marker-labels span{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){#progress-fill{transition:none}.steps a.starter-kit{animation:none}}
-@media(prefers-reduced-motion:reduce){.pay-track{animation:none}}
+@media(prefers-reduced-motion:reduce){.pay-track{animation:none}.hero-follow-sizer{visibility:visible}.hero-follow-live{display:none}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/m9dqj5iegr.js" async type="module"></script>
@@ -123,8 +130,8 @@ header{margin-bottom:26px}
 <div class="brand-glass"><img src="/images/kairo_logo.png" alt="Kairo" onerror="this.hidden=true;document.getElementById('brand').hidden=false"><span id="brand" hidden>KAIRO.</span></div>
 </header>
 <div class="eyebrow">KAIRO TALENT SCOUTS</div>
-<h1 aria-label="We'll pay you up to $2,500 to introduce us to good salespeople, without recruiting, screening, or managing a single rep."><span aria-hidden="true">We'll pay you <br class="pay-break"><em class="pay-amount"><span class="pay-slot"><span class="pay-sizer">$2500</span><svg class="pay-stroke" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="pay-brush" x="-6%" y="-25%" width="112%" height="150%"><feGaussianBlur stdDeviation="2.4"/></filter><mask id="pay-mask"><path filter="url(#pay-brush)" fill="#fff" d="M2,28 C24,12 48,34 82,18 C118,4 148,30 188,16 C228,2 262,28 304,14 C342,2 370,20 398,16 L396,52 C370,68 332,50 292,62 C248,76 206,54 162,68 C118,82 74,58 36,66 C14,72 2,56 2,28 Z"/></mask></defs><rect width="400" height="80" fill="#e0fb87" fill-opacity=".55" mask="url(#pay-mask)"/></svg><span class="pay-window"><span class="pay-track"><span>$50</span><span>$100</span><span>$200</span><span>$400</span><span>$650</span><span>$1250</span><span>$2500</span><span>$50</span></span></span></span></em><br>to introduce us to<br>good salespeople,</span></h1>
-<p class="hero-follow" aria-hidden="true">without recruiting, screening, or managing a single rep.</p>
+<h1 aria-label="We'll pay you up to $2,500 to introduce us to good salespeople, without recruiting, screening, or managing a single rep."><span aria-hidden="true">We'll pay you <br class="pay-break"><em class="pay-amount"><span class="pay-slot"><span class="pay-sizer">$2500</span><svg class="pay-stroke" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="pay-brush" x="-6%" y="-25%" width="112%" height="150%"><feGaussianBlur stdDeviation="2.4"/></filter><mask id="pay-mask"><path filter="url(#pay-brush)" fill="#fff" d="M2,28 C24,12 48,34 82,18 C118,4 148,30 188,16 C228,2 262,28 304,14 C342,2 370,20 398,16 L396,52 C370,68 332,50 292,62 C248,76 206,54 162,68 C118,82 74,58 36,66 C14,72 2,56 2,28 Z"/></mask></defs><rect width="400" height="80" fill="#e0fb87" fill-opacity=".55" mask="url(#pay-mask)"/></svg><span class="pay-window"><span class="pay-track"><span>$50</span><span>$100</span><span>$200</span><span>$400</span><span>$650</span><span>$1250</span><span>$2500</span><span>$50</span></span></span></span></em> to introduce<br class="hero-split"> us to good salespeople,</span></h1>
+<p class="hero-follow" aria-hidden="true"><span class="hero-follow-sizer">without recruiting, screening, or managing a single rep.</span><span class="hero-follow-live"><span class="hero-follow-typed"></span><span class="hero-caret"></span></span></p>
 <p class="hero-lead">Send them your link and have them apply. We'll take care of the rest.</p>
 <div class="vsl"><wistia-player media-id="m9dqj5iegr" aspect="1.7777777777777777" autoplay muted></wistia-player></div>
 <p class="sub">You find sales reps. We train them. You get paid.<br>Create your own referral link below.</p>
@@ -371,6 +378,22 @@ $('form').addEventListener('submit',()=>{
     body:JSON.stringify({email})
   }).catch(()=>{});
 });
+})();
+</script>
+<script>
+(()=>{
+  const root=document.querySelector('.hero-follow');
+  if(!root)return;
+  const text=root.querySelector('.hero-follow-sizer').textContent;
+  const typed=root.querySelector('.hero-follow-typed');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let i=0;
+  const tick=()=>{
+    typed.textContent=text.slice(0,i);
+    if(i<text.length){i++;setTimeout(tick,40);}
+    else setTimeout(()=>root.classList.add('is-done'),700);
+  };
+  tick();
 })();
 </script>
 </body>
