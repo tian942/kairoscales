@@ -72,6 +72,8 @@
   list-style: none;
 }
 .km-stage-pills li {
+  position: relative;
+  z-index: 0;
   padding: 5px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
@@ -81,7 +83,17 @@
   letter-spacing: 0.01em;
   color: var(--ink);
 }
-.km-stage-pills li:last-child { background: rgba(170, 242, 56, 0.78); }
+.km-stage-pills li::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #c6f56a;
+  opacity: 0;
+  transform: scale(0.92);
+}
+.km-stage-pills li:last-child::before { opacity: 1; transform: none; }
 
 .km-desk { display: grid; gap: 12px; }
 .km-prow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -245,6 +257,8 @@
 .km-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .km-chips span,
 .km-hchip {
+  position: relative;
+  z-index: 0;
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.75);
@@ -253,7 +267,17 @@
   font-weight: 600;
   color: var(--ink);
 }
-.km-chips .is-on { background: rgba(170, 242, 56, 0.85); }
+.km-chips span::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #c6f56a;
+  opacity: 0;
+  transform: scale(0.92);
+}
+.km-chips .is-on::before { opacity: 1; transform: none; }
 .km-plist { display: grid; gap: 8px; }
 
 .km-handoff-card {
@@ -301,12 +325,23 @@
   color: var(--ink);
 }
 .km-why-team {
+  position: relative;
+  z-index: 0;
   min-height: 96px;
   display: grid;
   place-items: center;
   text-align: center;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(217, 255, 143, 0.55));
-  box-shadow: 0 0 24px rgba(170, 242, 56, 0.35);
+}
+.km-why-team::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -6px;
+  border-radius: 20px;
+  background: rgba(170, 242, 56, 0.45);
+  opacity: 0.55;
+  transform: scale(1);
 }
 .km-src-kai { box-shadow: inset 0 0 0 1.5px rgba(170, 242, 56, 0.95); }
 .km-rail { position: relative; align-self: stretch; }
@@ -328,45 +363,48 @@
   height: 12px;
   margin-left: -6px;
   border-radius: 50%;
-  background: #AAF238;
-  box-shadow: 0 0 14px #AAF238;
+  background: radial-gradient(circle, #fff 0 18%, #AAF238 42%, rgba(170, 242, 56, 0) 72%);
   opacity: 1;
 }
 
 /* ------------------------------------------------------------------ Motion */
 
 @media (prefers-reduced-motion: no-preference) {
-  .km-play .km-pcard-a { animation: km-in var(--km-t) linear infinite; }
-  .km-play .km-pcard-b { animation: km-in-b var(--km-t) linear infinite; }
-  .km-play .km-pcard-c { animation: km-move var(--km-t) linear infinite; }
-  .km-play .km-desk .km-call { animation: km-call-in var(--km-t) linear infinite; }
-  .km-play .km-status-dial { animation: km-dial var(--km-t) linear infinite; }
-  .km-play .km-status-live { animation: km-live var(--km-t) linear infinite; }
-  .km-play .km-wave span { animation: km-wave 0.95s ease-in-out infinite; animation-delay: calc(var(--i) * 0.08s); }
+  .km-play .km-pcard-a { animation: km-in var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-pcard-b { animation: km-in-b var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-pcard-c { animation: km-move var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-desk .km-call { animation: km-call-in var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-status-dial { animation: km-dial var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-status-live { animation: km-live var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-wave span { animation: km-wave 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; animation-delay: calc(var(--i) * 0.08s); }
   .km-play .km-desk .km-checks li:nth-child(1)::before,
-  .km-play .km-book .km-checks li:nth-child(1)::before { animation: km-tick1 var(--km-t) linear infinite; }
+  .km-play .km-book .km-checks li:nth-child(1)::before,
+  .km-play .km-gap .km-checks li:nth-child(1)::before { animation: km-tick1 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .km-play .km-desk .km-checks li:nth-child(2)::before,
-  .km-play .km-book .km-checks li:nth-child(2)::before { animation: km-tick2 var(--km-t) linear infinite; }
+  .km-play .km-book .km-checks li:nth-child(2)::before,
+  .km-play .km-gap .km-checks li:nth-child(2)::before { animation: km-tick2 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .km-play .km-desk .km-checks li:nth-child(3)::before,
-  .km-play .km-book .km-checks li:nth-child(3)::before { animation: km-tick3 var(--km-t) linear infinite; }
+  .km-play .km-book .km-checks li:nth-child(3)::before,
+  .km-play .km-gap .km-checks li:nth-child(3)::before { animation: km-tick3 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .km-play .km-desk .km-slot i,
-  .km-play .km-book .km-slot i { animation: km-land var(--km-t) linear infinite; }
-  .km-play .km-desk .km-toast { animation: km-toast var(--km-t) linear infinite; }
-  .km-play .km-stage-pills li:nth-child(1) { animation: km-pill1 var(--km-t) linear infinite; }
-  .km-play .km-stage-pills li:nth-child(2) { animation: km-pill2 var(--km-t) linear infinite; }
-  .km-play .km-stage-pills li:nth-child(3) { animation: km-pill3 var(--km-t) linear infinite; }
-  .km-play .km-stage-pills li:nth-child(4) { animation: km-pill4 var(--km-t) linear infinite; }
+  .km-play .km-book .km-slot i,
+  .km-play .km-gap .km-slot i { animation: km-land var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-desk .km-toast { animation: km-toast var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-stage-pills li:nth-child(1)::before { animation: km-pill1 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-stage-pills li:nth-child(2)::before { animation: km-pill2 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-stage-pills li:nth-child(3)::before { animation: km-pill3 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-stage-pills li:nth-child(4)::before { animation: km-pill4 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
-  .km-play .km-chips .is-on { animation: km-select var(--km-t) linear infinite; }
-  .km-play .km-row-1 { animation: km-row1 var(--km-t) linear infinite; }
-  .km-play .km-row-2 { animation: km-row2 var(--km-t) linear infinite; }
-  .km-play .km-row-3 { animation: km-row3 var(--km-t) linear infinite; }
+  .km-play .km-chips .is-on::before { animation: km-select var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-row-1 { animation: km-row1 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-row-2 { animation: km-row2 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-row-3 { animation: km-row3 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
-  .km-play .km-handoff-card .km-hand-name { animation: km-reveal1 var(--km-t) linear infinite; }
-  .km-play .km-handoff-card .km-hand-time { animation: km-reveal2 var(--km-t) linear infinite; }
-  .km-play .km-handoff-card .km-checks li { animation: km-reveal3 var(--km-t) linear infinite; }
+  .km-play .km-handoff-card .km-hand-name { animation: km-reveal1 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-handoff-card .km-hand-time { animation: km-reveal2 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-handoff-card .km-checks li { animation: km-reveal3 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
-  .km-play .km-hchip { animation: km-chip var(--km-t) linear infinite; }
+  .km-play .km-hchip { animation: km-chip var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .km-play .km-hchip:nth-child(2) { animation-delay: 0.08s; }
   .km-play .km-hchip:nth-child(3) { animation-delay: 0.16s; }
   .km-play .km-hchip:nth-child(4) { animation-delay: 0.05s; }
@@ -374,10 +412,10 @@
   .km-play .km-hchip:nth-child(6) { animation-delay: 0.12s; }
 
   .km-play .km-src-ad,
-  .km-play .km-src-ref { animation: km-src-first var(--km-t) linear infinite; }
-  .km-play .km-src-kai { animation: km-kai var(--km-t) linear infinite; }
-  .km-play .km-pulse { animation: km-travel var(--km-t) linear infinite; }
-  .km-play .km-why-team { animation: km-team var(--km-t) linear infinite; }
+  .km-play .km-src-ref { animation: km-src-first var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-src-kai { animation: km-kai var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-pulse { animation: km-travel var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-why-team::after { animation: km-team var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 }
 
 @keyframes km-in {
@@ -439,29 +477,29 @@
   100% { opacity: 0; }
 }
 @keyframes km-pill1 {
-  0%, 6% { background: rgba(255, 255, 255, 0.72); }
-  10%, 20% { background: rgba(170, 242, 56, 0.85); }
-  26%, 100% { background: rgba(255, 255, 255, 0.72); }
+  0%, 6% { opacity: 0; transform: scale(0.92); }
+  10%, 20% { opacity: 1; transform: none; }
+  26%, 100% { opacity: 0; transform: scale(0.96); }
 }
 @keyframes km-pill2 {
-  0%, 22% { background: rgba(255, 255, 255, 0.72); }
-  28%, 42% { background: rgba(170, 242, 56, 0.85); }
-  48%, 100% { background: rgba(255, 255, 255, 0.72); }
+  0%, 22% { opacity: 0; transform: scale(0.92); }
+  28%, 42% { opacity: 1; transform: none; }
+  48%, 100% { opacity: 0; transform: scale(0.96); }
 }
 @keyframes km-pill3 {
-  0%, 44% { background: rgba(255, 255, 255, 0.72); }
-  50%, 64% { background: rgba(170, 242, 56, 0.85); }
-  70%, 100% { background: rgba(255, 255, 255, 0.72); }
+  0%, 44% { opacity: 0; transform: scale(0.92); }
+  50%, 64% { opacity: 1; transform: none; }
+  70%, 100% { opacity: 0; transform: scale(0.96); }
 }
 @keyframes km-pill4 {
-  0%, 66% { background: rgba(255, 255, 255, 0.72); }
-  74%, 92% { background: rgba(170, 242, 56, 0.85); }
-  100% { background: rgba(255, 255, 255, 0.72); }
+  0%, 66% { opacity: 0; transform: scale(0.92); }
+  74%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.96); }
 }
 @keyframes km-select {
-  0%, 10% { background: rgba(255, 255, 255, 0.75); }
-  22%, 90% { background: rgba(170, 242, 56, 0.85); }
-  100% { background: rgba(255, 255, 255, 0.75); }
+  0%, 10% { opacity: 0; transform: scale(0.92); }
+  22%, 90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(0.96); }
 }
 @keyframes km-row1 {
   0%, 18% { opacity: 0; transform: translateY(8px); }
@@ -521,10 +559,10 @@
   100% { opacity: 0; }
 }
 @keyframes km-team {
-  0%, 12% { box-shadow: 0 0 0 rgba(170, 242, 56, 0); }
-  20%, 40% { box-shadow: 0 0 22px rgba(170, 242, 56, 0.28); }
-  72%, 90% { box-shadow: 0 0 28px rgba(170, 242, 56, 0.55); }
-  100% { box-shadow: 0 0 0 rgba(170, 242, 56, 0); }
+  0%, 12% { opacity: 0; transform: scale(0.96); }
+  20%, 40% { opacity: 0.4; transform: scale(1); }
+  72%, 90% { opacity: 0.75; transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(0.98); }
 }
 
 @keyframes km-m1 {
@@ -658,10 +696,26 @@
   color: var(--muted);
   padding-bottom: 0;
 }
+.km-val,
+.km-figure {
+  position: relative;
+  z-index: 0;
+}
 .km-val {
   display: inline-block;
   border-radius: 10px;
   padding: 0 4px;
+}
+.km-val::before,
+.km-figure::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px -6px;
+  border-radius: 10px;
+  background: #d7ff8c;
+  opacity: 0;
+  transform: scale(0.96);
 }
 
 .km-split {
@@ -707,14 +761,16 @@
   height: 100%;
   pointer-events: none;
 }
+.km-outline {
+  transform-origin: center;
+  opacity: 1;
+}
 .km-outline rect {
   fill: none;
   stroke: #AAF238;
   stroke-width: 3;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 0;
 }
 
 .km-final {
@@ -730,9 +786,9 @@
   position: absolute;
   z-index: -1;
   inset: -18px -28px;
-  background: radial-gradient(circle, rgba(170, 242, 56, 0.75), rgba(170, 242, 56, 0) 70%);
-  filter: blur(2px);
+  background: radial-gradient(circle, rgba(170, 242, 56, 0.55), rgba(170, 242, 56, 0) 68%);
   opacity: 0.9;
+  transform: none;
 }
 
 .km-footer-links {
@@ -776,35 +832,34 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .kg-reveal.is-in .km-val { animation: km-flash 1.15s var(--ease-out) both; }
-  .kg-reveal.is-in tr:nth-child(1) .km-val { animation-delay: 0.15s; }
-  .kg-reveal.is-in tr:nth-child(2) .km-val { animation-delay: 0.35s; }
-  .kg-reveal.is-in tr:nth-child(3) .km-val { animation-delay: 0.55s; }
-  .kg-reveal.is-in tr:nth-child(4) .km-val { animation-delay: 0.75s; }
-  .kg-reveal.is-in .km-figure { animation: km-flash 1.2s var(--ease-out) 0.15s both; }
-  .kg-js .km-visible.kg-reveal { opacity: 1; transform: none; }
-  .kg-js .km-check-once:not(.is-in) li::before { animation: none; transform: scale(0); }
-  .km-check-once.is-in li::before { animation: km-pop 0.45s var(--ease-spring) both; }
+  .kg-reveal.is-in .km-val::before { animation: km-flash 1.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .kg-reveal.is-in tr:nth-child(1) .km-val::before { animation-delay: 0.15s; }
+  .kg-reveal.is-in tr:nth-child(2) .km-val::before { animation-delay: 0.35s; }
+  .kg-reveal.is-in tr:nth-child(3) .km-val::before { animation-delay: 0.55s; }
+  .kg-reveal.is-in tr:nth-child(4) .km-val::before { animation-delay: 0.75s; }
+  .kg-reveal.is-in .km-figure::before { animation: km-flash 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+  .km-check-once.is-in li::before { animation: km-pop 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
   .km-check-once.is-in li:nth-child(2)::before { animation-delay: 0.08s; }
   .km-check-once.is-in li:nth-child(3)::before { animation-delay: 0.16s; }
   .km-check-once.is-in li:nth-child(4)::before { animation-delay: 0.24s; }
   .km-check-once.is-in li:nth-child(5)::before { animation-delay: 0.32s; }
-  .kg-reveal:not(.is-in) .km-outline rect { stroke-dashoffset: 100; }
-  .kg-reveal.is-in .km-outline rect { animation: km-draw 1.3s var(--ease-out) forwards; }
-  .kg-reveal:not(.is-in) .km-cta-glow::before { opacity: 0; }
-  .kg-reveal.is-in .km-cta-glow::before { animation: km-glow 1.4s var(--ease-out) both; }
+  .kg-reveal.is-in .km-outline { animation: km-outline-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .kg-reveal.is-in .km-cta-glow::before { animation: km-glow 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 
 @keyframes km-flash {
-  0% { background: transparent; box-shadow: none; }
-  40% { background: rgba(170, 242, 56, 0.72); box-shadow: 0 0 18px rgba(170, 242, 56, 0.45); }
-  100% { background: transparent; box-shadow: none; }
+  0% { opacity: 0; transform: scale(0.96); }
+  40% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
 }
 @keyframes km-pop {
   from { transform: scale(0); }
   to { transform: scale(1); }
 }
-@keyframes km-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes km-outline-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes km-glow {
   from { opacity: 0; transform: scale(0.92); }
   to { opacity: 0.9; transform: none; }
@@ -858,17 +913,17 @@
     align-content: center;
     opacity: 0;
   }
-  .km-play .km-mstage-1 { animation: km-m1 var(--km-t) linear infinite; }
-  .km-play .km-mstage-2 { animation: km-m2 var(--km-t) linear infinite; }
-  .km-play .km-mstage-3 { animation: km-m3 var(--km-t) linear infinite; }
-  .km-play .km-mstage-4 { animation: km-m4 var(--km-t) linear infinite; }
+  .km-play .km-mstage-1 { animation: km-m1 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-mstage-2 { animation: km-m2 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-mstage-3 { animation: km-m3 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .km-play .km-mstage-4 { animation: km-m4 var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
   .km-play .km-mstage .km-status-dial,
   .km-play .km-mstage .km-checks li::before,
   .km-play .km-mstage .km-slot i,
   .km-play .km-mstage .km-toast { animation: none !important; opacity: 1; transform: none; }
   .km-play .km-mstage .km-status-dial { opacity: 0; }
-  .km-play .km-mstage .km-wave span { animation: km-wave 0.95s ease-in-out infinite; }
-  .km-play .km-pulse { animation: km-travel-short var(--km-t) linear infinite; }
+  .km-play .km-mstage .km-wave span { animation: km-wave 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite; }
+  .km-play .km-pulse { animation: km-travel-short var(--km-t) cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 }
 
 @keyframes km-travel-short {
@@ -908,5 +963,57 @@
   .km-handle-card,
   .km-checks li::before { opacity: 1; transform: none; }
   .km-cta-glow::before { opacity: 0.9; }
-  .km-outline rect { stroke-dashoffset: 0; }
+  .km-outline { opacity: 1; transform: none; }
 }
+
+/* Hero used a viewport min-height from the old orb illustration. That left a blank band under the buttons. */
+.kg-page .kg-hero {
+  min-height: 0;
+  align-items: flex-start;
+  padding-bottom: 12px;
+}
+/* Stacked section padding was up to 280px of empty space. Keep a shorter rhythm. */
+.kg-page .kg-section { padding-block: clamp(28px, 4vw, 52px); }
+.kg-page .kg-section-tight { padding-block: clamp(16px, 2.5vw, 28px); }
+/* Reveals must never stick at opacity 0 if the observer does not run. */
+.kg-js .kg-page .kg-reveal { opacity: 1; transform: none; }
+/* Motion sits on solid fills. A parent backdrop-filter forces the blur to repaint every frame. */
+.kg-page .km-step.kg-panel,
+.kg-page .km-illus,
+.kg-page .km-gap-row {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.kg-page .km-step.kg-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(233, 247, 240, 0.9));
+}
+
+.kg-page .km-gap.kg-section-tight { padding: 2px 0 6px; }
+.km-gap-row {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(233, 247, 240, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 28px rgba(25, 52, 58, 0.06);
+}
+.km-gap .km-pcard { flex: 1 1 150px; max-width: 240px; }
+.km-gap .km-call { width: min(100%, 440px); }
+.km-gap .km-checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  background: transparent;
+  padding: 4px;
+}
+.km-gap .km-cal-week { display: none; }
+.km-gap .km-cal-day { display: block; width: min(100%, 280px); }
+.km-video { width: min(1180px, 100%); margin: 8px auto 0; }

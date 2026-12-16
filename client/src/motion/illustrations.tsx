@@ -5,7 +5,7 @@
  * Example names are placeholders, not clients.
  */
 
-import { useEffect, useRef, type ReactNode, type RefObject } from "react";
+import { memo, useEffect, useRef, type ReactNode, type RefObject } from "react";
 
 function usePlayOnView<T extends HTMLElement>(): RefObject<T | null> {
   const ref = useRef<T>(null);
@@ -119,7 +119,7 @@ function StagePills() {
   );
 }
 
-export function HeroFlow() {
+export const HeroFlow = memo(function HeroFlow() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-hero-flow">
@@ -159,9 +159,9 @@ export function HeroFlow() {
       </div>
     </div>
   );
-}
+});
 
-export function FindProspects() {
+export const FindProspects = memo(function FindProspects() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-find" aria-hidden="true">
@@ -177,18 +177,18 @@ export function FindProspects() {
       </div>
     </div>
   );
-}
+});
 
-export function DailyCalling() {
+export const DailyCalling = memo(function DailyCalling() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-daily" aria-hidden="true">
       <CallingCard />
     </div>
   );
-}
+});
 
-export function BookCalls() {
+export const BookCalls = memo(function BookCalls() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-book" aria-hidden="true">
@@ -197,9 +197,9 @@ export function BookCalls() {
       <Calendar day />
     </div>
   );
-}
+});
 
-export function HandoffCard() {
+export const HandoffCard = memo(function HandoffCard() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-handoff" aria-hidden="true">
@@ -214,7 +214,7 @@ export function HandoffCard() {
       </article>
     </div>
   );
-}
+});
 
 const HANDLE_CHIPS = [
   ["Lists", "-18px", "-36px"],
@@ -225,7 +225,7 @@ const HANDLE_CHIPS = [
   ["Reporting", "16px", "30px"],
 ] as const;
 
-export function HandlePile() {
+export const HandlePile = memo(function HandlePile() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-handle" aria-hidden="true">
@@ -240,9 +240,9 @@ export function HandlePile() {
       </article>
     </div>
   );
-}
+});
 
-export function ChannelDiagram() {
+export const ChannelDiagram = memo(function ChannelDiagram() {
   const ref = usePlayOnView<HTMLDivElement>();
   return (
     <div ref={ref} className="km-illus km-panel km-why" aria-hidden="true">
@@ -255,4 +255,24 @@ export function ChannelDiagram() {
       <div className="km-why-team">Your sales team</div>
     </div>
   );
-}
+});
+
+export const GapStrip = memo(function GapStrip({ kind }: { kind: "prospects" | "call" | "qualify" | "book" }) {
+  const ref = usePlayOnView<HTMLDivElement>();
+  return (
+    <div ref={ref} className={`km-gap kg-section-tight km-gap-${kind}`}>
+      <div className="km-gap-row" aria-hidden="true">
+        {kind === "prospects" && (
+          <>
+            <ProspectCard name="Example Co" role="Owner" className="km-row-1" />
+            <ProspectCard name="Example Dental" role="Director" className="km-row-2" />
+            <ProspectCard name="Example prospect" role="Founder" className="km-row-3" />
+          </>
+        )}
+        {kind === "call" && <CallingCard compact />}
+        {kind === "qualify" && <Checks />}
+        {kind === "book" && <Calendar day />}
+      </div>
+    </div>
+  );
+});

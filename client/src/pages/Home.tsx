@@ -5,11 +5,13 @@
  */
 
 import { Arrow, Eyebrow } from "@/components/kg";
+import { Link } from "wouter";
 import {
   BookCalls,
   ChannelDiagram,
   DailyCalling,
   FindProspects,
+  GapStrip,
   HandlePile,
   HandoffCard,
   HeroFlow,
@@ -51,9 +53,9 @@ function HomePage() {
               </ul>
               <div className="kg-btn-row">
                 <BookButton size="kg-btn-lg">Book a Call</BookButton>
-                <a href="#what-you-get" className="kg-btn kg-btn-lg kg-btn-quiet">
+                <Link href="/how-it-works/" className="kg-btn kg-btn-lg kg-btn-quiet">
                   See How It Works <Arrow />
-                </a>
+                </Link>
               </div>
               <p className="km-fine">
                 Without hiring callers, building lists or managing an outbound team. We handle the full system.
@@ -63,6 +65,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <GapStrip kind="prospects" />
 
       <section id="what-you-get" className="kg-section" aria-labelledby="what-title">
         <div className="kg-container">
@@ -107,6 +111,8 @@ function HomePage() {
           <p className="km-close">We handle the prospecting and appointment setting. You handle the sales.</p>
         </div>
       </section>
+
+      <GapStrip kind="call" />
 
       <section id="numbers" className="kg-section" aria-labelledby="numbers-title">
         <div className="kg-container">
@@ -174,6 +180,8 @@ function HomePage() {
         </div>
       </section>
 
+      <GapStrip kind="qualify" />
+
       <section id="why" className="kg-section" aria-labelledby="why-home-title">
         <div className="kg-container">
           <div className="km-split">
@@ -214,6 +222,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <GapStrip kind="book" />
 
       <section id="client-results" className="kg-section" aria-labelledby="results-title">
         <div className="kg-container">

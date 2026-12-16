@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { Link } from "wouter";
 
 declare global {
   interface Window {
@@ -86,12 +87,15 @@ export function GlassNav({
               Menu <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
             </summary>
             <div className="kg-menu-panel">
-              {links.map((l) => (
-                <a key={l.href} href={l.href} className={l.href === "/coldsaleskit/" || l.href === "/free-kit/" ? "kg-menu-link kg-menu-free" : "kg-menu-link"}
-                  onClick={() => { if (menuRef.current) menuRef.current.open = false; }}>
-                  {l.label}<span aria-hidden="true">{l.href.startsWith("#") ? "↓" : l.href.startsWith("http") ? "↗" : "→"}</span>
-                </a>
-              ))}
+              {links.map((l) => {
+                const className = l.href === "/coldsaleskit/" || l.href === "/free-kit/" ? "kg-menu-link kg-menu-free" : "kg-menu-link";
+                const mark = l.href.startsWith("#") ? "↓" : l.href.startsWith("http") ? "↗" : "→";
+                const close = () => { if (menuRef.current) menuRef.current.open = false; };
+                const body = <>{l.label}<span aria-hidden="true">{mark}</span></>;
+                return l.href.startsWith("/")
+                  ? <Link key={l.href} href={l.href} className={className} onClick={close}>{body}</Link>
+                  : <a key={l.href} href={l.href} className={className} onClick={close}>{body}</a>;
+              })}
             </div>
           </details>
         )}
@@ -165,8 +169,8 @@ export function Footer({ onBook }: { onBook: () => void; sameSite?: boolean }) {
               We build targeted prospect lists, run outbound calling campaigns and book qualified sales calls for established businesses.
             </p>
             <nav className="km-footer-links" aria-label="Footer">
-              <a href="/how-it-works/">How It Works</a>
-              <a href="/results/">Results</a>
+              <Link href="/how-it-works/">How It Works</Link>
+              <Link href="/results/">Results</Link>
               <button type="button" onClick={onBook}>Book a Call</button>
               <a href="mailto:tian@kairoscales.com">Contact</a>
             </nav>
