@@ -22,6 +22,15 @@ header span{font-size:30px;font-weight:800;letter-spacing:-2px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-align:center;color:#50632a}
 h1{text-align:center;font-size:clamp(35px,8vw,54px);line-height:1.13;letter-spacing:-2px;margin:12px 0}
 h1 em{font-style:normal;background:#e0fb87;padding:0 6px;border-radius:6px;box-shadow:0 0 30px #ccf64d55}
+.pay-amount{display:inline-block;white-space:nowrap;vertical-align:baseline}
+.pay-slot{display:inline-block;position:relative;vertical-align:bottom;line-height:1.13;text-align:center}
+.pay-sizer{visibility:hidden}
+.pay-window{position:absolute;inset:0;overflow:hidden}
+.pay-track{display:block;animation:pay-roll 14s ease infinite}
+.pay-track span{display:block;height:1.13em;line-height:1.13;text-align:center}
+.pay-break{display:none}
+@keyframes pay-roll{0%,11.429%{transform:translateY(0)}14.286%,25.714%{transform:translateY(-1.13em)}28.571%,40%{transform:translateY(-2.26em)}42.857%,54.286%{transform:translateY(-3.39em)}57.143%,68.571%{transform:translateY(-4.52em)}71.429%,82.857%{transform:translateY(-5.65em)}85.714%,97.143%{transform:translateY(-6.78em)}100%{transform:translateY(-7.91em)}}
+@media(max-width:640px){.pay-break{display:inline}h1{font-size:clamp(30px,8.6vw,42px);letter-spacing:-1.2px}}
 .vsl{width:100%;max-width:800px;margin:24px auto 0;border-radius:16px;overflow:hidden;background:#17211b;box-shadow:0 12px 40px #26391b25,0 0 35px #ccf64d40}
 .vsl wistia-player{display:block;width:100%}
 wistia-player[media-id='m9dqj5iegr']:not(:defined){background:center / contain no-repeat url('https://fast.wistia.com/embed/medias/m9dqj5iegr/swatch');display:block;filter:blur(5px);padding-top:56.25%}
@@ -99,6 +108,7 @@ header{margin-bottom:26px}
 .marker-labels span{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){#progress-fill{transition:none}.steps a.starter-kit{animation:none}}
+@media(prefers-reduced-motion:reduce){.pay-track{animation:none}}
 </style>
 <script src="https://fast.wistia.com/player.js" async></script>
 <script src="https://fast.wistia.com/embed/m9dqj5iegr.js" async type="module"></script>
@@ -109,9 +119,9 @@ header{margin-bottom:26px}
 <div class="brand-glass"><img src="/images/kairo_logo.png" alt="Kairo" onerror="this.hidden=true;document.getElementById('brand').hidden=false"><span id="brand" hidden>KAIRO.</span></div>
 </header>
 <div class="eyebrow">KAIRO TALENT SCOUTS</div>
-<h1>Your network.<br><em>Your money.</em></h1>
+<h1 aria-label="We'll pay you up to $2,500 to refer your friends"><span aria-hidden="true">We'll pay you <br class="pay-break"><em class="pay-amount"><span class="pay-slot"><span class="pay-sizer">$2500</span><span class="pay-window"><span class="pay-track"><span>$50</span><span>$100</span><span>$200</span><span>$400</span><span>$650</span><span>$1250</span><span>$2500</span><span>$50</span></span></span></span></em><br>to refer your friends</span></h1>
 <div class="vsl"><wistia-player media-id="m9dqj5iegr" aspect="1.7777777777777777" autoplay muted></wistia-player></div>
-<p class="sub">You find them. We train them. You get paid.<br>Create your own referral link below.</p>
+<p class="sub">You find sales reps. We train them. You get paid.<br>Create your own referral link below.</p>
 
 <section class="panel">
 <form id="form">
