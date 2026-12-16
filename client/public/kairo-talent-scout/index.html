@@ -346,6 +346,15 @@ $('email').addEventListener('input',()=>{
   setStatus('',false);
   $('see-stats').disabled=false;
 });
+$('form').addEventListener('submit',()=>{
+  const email=$('email').value.trim();
+  if(!$('email').validity.valid||!email)return;
+  fetch(API+'/affiliates/register',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email})
+  }).catch(()=>{});
+});
 })();
 </script>
 </body>
