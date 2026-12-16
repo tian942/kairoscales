@@ -22,10 +22,11 @@ header span{font-size:30px;font-weight:800;letter-spacing:-2px}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-align:center;color:#50632a}
 h1{text-align:center;font-size:clamp(35px,8vw,54px);line-height:1.13;letter-spacing:-2px;margin:12px 0}
 h1 em{font-style:normal;background:#e0fb87;padding:0 6px;border-radius:6px;box-shadow:0 0 30px #ccf64d55}
-.pay-amount{display:inline-block;white-space:nowrap;vertical-align:baseline}
+.pay-amount{display:inline-block;white-space:nowrap;vertical-align:baseline;background:none;box-shadow:none;border-radius:0;padding:0}
 .pay-slot{display:inline-block;position:relative;vertical-align:bottom;line-height:1.13;text-align:center}
 .pay-sizer{visibility:hidden}
-.pay-window{position:absolute;inset:0;overflow:hidden}
+.pay-stroke{position:absolute;left:-3%;width:106%;top:30%;height:58%;z-index:0;overflow:visible;pointer-events:none;transform:rotate(-1.4deg);transform-origin:center}
+.pay-window{position:absolute;inset:0;overflow:hidden;z-index:1}
 .pay-track{display:block;animation:pay-roll 14s ease infinite}
 .pay-track span{display:block;height:1.13em;line-height:1.13;text-align:center}
 .pay-break{display:none}
@@ -119,7 +120,7 @@ header{margin-bottom:26px}
 <div class="brand-glass"><img src="/images/kairo_logo.png" alt="Kairo" onerror="this.hidden=true;document.getElementById('brand').hidden=false"><span id="brand" hidden>KAIRO.</span></div>
 </header>
 <div class="eyebrow">KAIRO TALENT SCOUTS</div>
-<h1 aria-label="We'll pay you up to $2,500 to refer your friends"><span aria-hidden="true">We'll pay you <br class="pay-break"><em class="pay-amount"><span class="pay-slot"><span class="pay-sizer">$2500</span><span class="pay-window"><span class="pay-track"><span>$50</span><span>$100</span><span>$200</span><span>$400</span><span>$650</span><span>$1250</span><span>$2500</span><span>$50</span></span></span></span></em><br>to refer your friends</span></h1>
+<h1 aria-label="We'll pay you up to $2,500 to refer your friends"><span aria-hidden="true">We'll pay you <br class="pay-break"><em class="pay-amount"><span class="pay-slot"><span class="pay-sizer">$2500</span><svg class="pay-stroke" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="pay-brush" x="-6%" y="-25%" width="112%" height="150%"><feGaussianBlur stdDeviation="2.4"/></filter><mask id="pay-mask"><path filter="url(#pay-brush)" fill="#fff" d="M2,28 C24,12 48,34 82,18 C118,4 148,30 188,16 C228,2 262,28 304,14 C342,2 370,20 398,16 L396,52 C370,68 332,50 292,62 C248,76 206,54 162,68 C118,82 74,58 36,66 C14,72 2,56 2,28 Z"/></mask></defs><rect width="400" height="80" fill="#e0fb87" fill-opacity=".55" mask="url(#pay-mask)"/></svg><span class="pay-window"><span class="pay-track"><span>$50</span><span>$100</span><span>$200</span><span>$400</span><span>$650</span><span>$1250</span><span>$2500</span><span>$50</span></span></span></span></em><br>to refer your friends</span></h1>
 <div class="vsl"><wistia-player media-id="m9dqj5iegr" aspect="1.7777777777777777" autoplay muted></wistia-player></div>
 <p class="sub">You find sales reps. We train them. You get paid.<br>Create your own referral link below.</p>
 
