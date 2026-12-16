@@ -40,7 +40,7 @@ const HERO_CARDS = {
 };
 
 const NAV_LINKS = [
-  { label: "How It Works", href: "#how-it-works" },
+  { label: "How It Works", href: "/how-it-works/" },
   { label: "Services", href: "#services" },
   { label: "Why Kairo", href: "#why-kairo" },
   { label: "Results", href: "#case-studies" },
@@ -383,7 +383,7 @@ export function Vsl() {
       <div className="kg-container kg-narrow" style={{ maxWidth: 960 }}>
         <div className="kg-divider"><span id="vsl-label">⚠ IMPORTANT: HERE'S EXACTLY WHAT WE INSTALL FOR YOU</span></div>
       </div>
-      <div className="kg-reveal">
+      <div className="km-video">
         <WistiaPlayer mediaId="9gapq45b5x" title="Here's exactly what we install for you" bleed />
       </div>
     </section>
