@@ -173,7 +173,7 @@ function kairoGlassCacheBust(): Plugin {
         });
       for (const file of walk(outDir)) {
         const html = fs.readFileSync(file, "utf8");
-        const next = html.replace(/(\/kairo-glass\.(?:css|js))(\?v=[\w]+)?(?=["'])/g, `$1?v=${version}`);
+        const next = html.replace(/(\/kairo-(?:glass|motion)\.(?:css|js))(\?v=[\w]+)?(?=["'])/g, `$1?v=${version}`);
         if (next !== html) fs.writeFileSync(file, next);
       }
     },
