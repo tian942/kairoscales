@@ -10,7 +10,7 @@ const AMOUNTS = ["2,000", "4,000", "6,000", "8,000", "10,000"] as const;
 
 const BODY =
   "We build targeted lists of your ideal customers, deploy trained callers to contact them every day, and book qualified sales calls directly into your calendar.";
-const STATS = ["Up to 10,000 dials per day.", "Target: Avg 1 qualified booked call per 78 dials."] as const;
+const STATS = ["Up to 10,000 dials per day.", "Target: Avg 1 qualified booked call per 158 dials."] as const;
 
 const LINES = [BODY, ...STATS];
 

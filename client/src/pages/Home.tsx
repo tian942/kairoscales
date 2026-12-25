@@ -128,7 +128,7 @@ function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Booking rate</th>
-                  <td><span className="km-val">1 booked call per 78 dials</span></td>
+                  <td><span className="km-val">1 booked call per 158 dials</span></td>
                 </tr>
                 <tr>
                   <th scope="row">Launch time</th>
