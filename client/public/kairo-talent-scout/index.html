@@ -125,6 +125,13 @@ button:disabled{opacity:.65;cursor:wait}
 .status-card span{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#3e4a40}
 .status-card.super{background:#f4f9e7}
 .status-card.mega{background:#e0fb87;border-color:#c5e46d}
+.status-card .status-reward{margin-top:12px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #c5e46d;font-size:12px;font-weight:700;line-height:1.45;color:#17211b}
+.status-card.mega .status-reward{background:#f4f9e7}
+.gift-rewards{display:grid;gap:8px;margin-top:14px}
+.gift-rewards-title{margin:0;font-size:13px;font-weight:700;color:#17211b}
+.gift-pill{display:block;margin:0;width:fit-content;max-width:100%;line-height:1.45}
+.gift-pill.is-locked{background:#fff;border-color:#dfe6d6;color:#59665d;font-weight:600}
+.gift-pill.is-claimed,.gift-pill.is-issued{background:#f4f9e7}
 .bounty{margin-top:8px;padding:22px 20px;border:1px solid #c5e46d;border-radius:18px;background:#e0fb87}
 .bounty strong{display:block;font-size:clamp(28px,5vw,36px);letter-spacing:-1.2px;line-height:1.15}
 .bounty p{margin:10px 0 0;color:#2c4014;font-size:15px;line-height:1.6}
@@ -213,6 +220,11 @@ header{margin-bottom:26px}
 <div class="unlock" id="super-unlock"><strong>Super Affiliate</strong><span id="super-unlock-text"></span></div>
 <div class="unlock" id="mega-unlock"><strong>Mega Affiliate</strong><span id="mega-unlock-text"></span></div>
 </div>
+<div class="gift-rewards" id="gift-rewards">
+<p class="gift-rewards-title">Amazon gift card rewards</p>
+<p class="status-pill gift-pill" id="super-gift"></p>
+<p class="status-pill gift-pill" id="mega-gift"></p>
+</div>
 <div class="earn-line"><span>Earned so far</span><strong id="earned"></strong></div>
 <div class="earn-line"><span>Paid out at the end of the month</span><strong id="payable"></strong></div>
 <p class="qualify-note">A successful referral is a caller who has been active for 14+ days. Your rate goes up as you refer more people.</p>
@@ -229,8 +241,8 @@ header{margin-bottom:26px}
 </div>
 <div class="status-grid">
 <div class="status-card"><strong>Affiliate</strong><span>Starts at $50 per successful referral.</span></div>
-<div class="status-card super"><strong>Super Affiliate</strong><span>Unlocked at 25 successful referrals.</span></div>
-<div class="status-card mega"><strong>Mega Affiliate</strong><span>Unlocked after your first exceptional caller.</span></div>
+<div class="status-card super"><strong>Super Affiliate</strong><span>Unlocked at 25 successful referrals.</span><span class="status-reward">$25 Amazon gift card at 25 successful referrals</span></div>
+<div class="status-card mega"><strong>Mega Affiliate</strong><span>Unlocked after your first exceptional caller.</span><span class="status-reward">$75 Amazon gift card with your first exceptional caller</span></div>
 </div>
 <p class="ladder-label">Pay for each successful referral</p>
 <div class="ladder" role="list">
@@ -458,6 +470,37 @@ function statusName(status){
   if(status==='super')return 'Super Affiliate';
   return 'Affiliate';
 }
+function giftCardStatus(card,unlocked){
+  const status=card&&typeof card.status==='string'?card.status:'';
+  if(status==='locked'||status==='eligible'||status==='claimed'||status==='issued')return status;
+  return unlocked?'eligible':'locked';
+}
+function resolveGiftCards(d){
+  const cards=d&&d.gift_cards&&typeof d.gift_cards==='object'?d.gift_cards:null;
+  return {
+    super:giftCardStatus(cards&&cards.super,!!d.super_affiliate),
+    mega:giftCardStatus(cards&&cards.mega,!!d.mega_affiliate)
+  };
+}
+function giftCardCopy(kind,status){
+  if(kind==='super'){
+    if(status==='eligible')return 'Unlocked: $25 Amazon gift card (reply SUPER to your unlock email to claim)';
+    if(status==='claimed')return 'Claimed: $25 Amazon gift card (being issued)';
+    if(status==='issued')return 'Issued: $25 Amazon gift card';
+    return '$25 Amazon gift card at 25 successful referrals';
+  }
+  if(status==='eligible')return 'Unlocked: $75 Amazon gift card (reply MEGA to your unlock email to claim)';
+  if(status==='claimed')return 'Claimed: $75 Amazon gift card (being issued)';
+  if(status==='issued')return 'Issued: $75 Amazon gift card';
+  return '$75 Amazon gift card with your first exceptional caller';
+}
+function renderGiftPill(id,kind,status){
+  const el=$(id);
+  el.textContent=giftCardCopy(kind,status);
+  el.classList.toggle('is-locked',status==='locked');
+  el.classList.toggle('is-claimed',status==='claimed');
+  el.classList.toggle('is-issued',status==='issued');
+}
 function clearStats(){
   $('tracking-data').hidden=true;
   $('progress-fill').style.width='0%';
@@ -492,6 +535,9 @@ function render(raw){
   const megaEl=$('mega-unlock');
   megaEl.classList.toggle('is-on',!!d.mega_affiliate);
   $('mega-unlock-text').textContent=d.mega_affiliate?'Unlocked.':'Locked. Unlocks after your first exceptional caller.';
+  const gifts=resolveGiftCards(d);
+  renderGiftPill('super-gift','super',gifts.super);
+  renderGiftPill('mega-gift','mega',gifts.mega);
   let when='';
   if(typeof d.as_of==='string'){
     const updated=new Date(d.as_of);

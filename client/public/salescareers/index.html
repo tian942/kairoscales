@@ -293,6 +293,32 @@ src="https://www.facebook.com/tr?id=1616538166511115&ev=PageView&noscript=1"
 
 <script src="/kairo-glass.js"></script>
 <script>
+  // Record the first landing click for Talent Scout referral traffic.
+  // Existing Tally links, UTM handling, and embeds stay unchanged.
+  (function () {
+    try {
+      if (navigator.webdriver) return;
+      const utmSource = new URLSearchParams(window.location.search).get('utm_source');
+      if (!utmSource) return;
+      const normalized = utmSource.toLowerCase();
+      if (!normalized.startsWith('kairo-careers-')) return;
+      if (normalized === 'kairo-careers-direct') return;
+      const storageKey = 'kairo-careers-click:' + utmSource;
+      try {
+        if (sessionStorage.getItem(storageKey)) return;
+        sessionStorage.setItem(storageKey, '1');
+      } catch (e) {}
+      fetch('https://talent-scout-stats-production.up.railway.app/events/click', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ utm_source: utmSource, path: window.location.pathname }),
+        keepalive: true,
+        mode: 'cors'
+      }).catch(() => {});
+    } catch (e) {}
+  })();
+</script>
+<script>
   // Carry traffic source into the Tally form's "utm_source" hidden field, so
   // whichever ad/link brought this visitor here is preserved through to the
   // application. Tally populates a hidden field automatically from a URL query
