@@ -7,6 +7,7 @@ export const NAV_LINKS = [
   { label: "Results", href: "/results/" },
   { label: "Breakdowns", href: "/business-breakdowns/" },
   { label: "Careers", href: "/careers/" },
+  { label: "Become Our Affiliate", href: "/kairo-talent-scout/", reload: true },
   { label: "FREE COLD SALES KIT", href: "/free-kit/" },
 ];
 

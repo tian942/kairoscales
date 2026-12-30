@@ -44,7 +44,7 @@ export function Brand({ href = "/" }: { href?: string }) {
   );
 }
 
-export type NavLink = { label: string; href: string };
+export type NavLink = { label: string; href: string; reload?: boolean };
 
 export function GlassNav({
   links = [],
@@ -92,7 +92,7 @@ export function GlassNav({
                 const mark = l.href.startsWith("#") ? "↓" : l.href.startsWith("http") ? "↗" : "→";
                 const close = () => { if (menuRef.current) menuRef.current.open = false; };
                 const body = <>{l.label}<span aria-hidden="true">{mark}</span></>;
-                return l.href.startsWith("/")
+                return l.href.startsWith("/") && !l.reload
                   ? <Link key={l.href} href={l.href} className={className} onClick={close}>{body}</Link>
                   : <a key={l.href} href={l.href} className={className} onClick={close}>{body}</a>;
               })}
